@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #702C3B;
+  --color-maroon-dark: #58202D;
+  --color-royal: #9B3038;
+  --color-gold: #C5A15A;
+  --color-gold-light: #DFC388;
+  --color-ivory: #FAF6ED;
+  --color-beige: #EDE3D3;
+  --color-charcoal: #302A28;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-ne: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6ED;
+    color: #302A28;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF6ED;
+    color: #302A28;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle traditional Nepali Dhaka woven accent border */
+.dhaka-border-top {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #702C3B 0px,
+    #702C3B 12px,
+    #C5A15A 12px,
+    #C5A15A 16px,
+    #9B3038 16px,
+    #9B3038 28px,
+    #EDE3D3 28px,
+    #EDE3D3 32px
+  );
+  height: 4px;
+}
+
+.dhaka-subtle-bg {
+  background-color: #FAF6ED;
+  background-image: radial-gradient(rgba(197, 161, 90, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(112, 44, 59, 0.06) 1px, #FAF6ED 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.editorial-shadow {
+  box-shadow: 0 10px 30px -10px rgba(48, 42, 40, 0.08), 0 4px 12px -4px rgba(112, 44, 59, 0.05);
+}
