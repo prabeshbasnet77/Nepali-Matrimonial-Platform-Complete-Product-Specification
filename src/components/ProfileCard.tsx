@@ -25,6 +25,7 @@ export function ProfileCard({
   const [shortlisted, setShortlisted] = useState(initialShortlisted);
   const [sending, setSending] = useState(false);
   const [interestDone, setInterestDone] = useState(false);
+  const [popHeart, setPopHeart] = useState(false);
 
   const handleShortlist = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -40,6 +41,8 @@ export function ProfileCard({
         return;
       }
       setShortlisted(data.shortlisted);
+      setPopHeart(true);
+      setTimeout(() => setPopHeart(false), 450);
       onShortlistChange?.(profile.id, data.shortlisted);
       toast({
         type: "success",
@@ -79,7 +82,7 @@ export function ProfileCard({
   };
 
   return (
-    <Card className="group flex flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-0.5">
+    <Card className="card-editorial-hover group flex flex-col overflow-hidden">
       <Link href={`/profiles/${profile.id}`} className="relative block aspect-[4/4.3] overflow-hidden bg-[#EDE3D3]">
         {profile.photoLocked || !profile.photoUrl ? (
           <div className="flex h-full w-full flex-col items-center justify-center bg-[#EDE3D3] p-6 text-center text-[#702C3B]">
@@ -89,16 +92,23 @@ export function ProfileCard({
             </p>
           </div>
         ) : (
-          <img
-            src={profile.photoUrl}
-            alt={profile.fullName}
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-103"
-          />
+          <>
+            <img
+              src={profile.photoUrl}
+              alt={profile.fullName}
+              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#302A28]/55 via-[#302A28]/15 to-transparent opacity-80 transition-opacity group-hover:opacity-95" />
+          </>
         )}
 
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {profile.verificationStatus === "verified" && (
-            <Badge variant="verified" className="shadow-xs">
+            <Badge variant="verified" className="shadow-xs backdrop-blur-xs">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+              </span>
               <BadgeCheck className="h-3.5 w-3.5" />
               {t("verifiedBadge")}
             </Badge>
@@ -114,17 +124,17 @@ export function ProfileCard({
           type="button"
           onClick={handleShortlist}
           title={shortlisted ? t("shortlisted") : t("shortlist")}
-          className={`absolute top-3 right-3 rounded-full p-2 shadow-sm transition-colors cursor-pointer ${
+          className={`absolute top-3 right-3 rounded-full p-2 shadow-sm transition-all duration-200 hover:scale-110 cursor-pointer ${
             shortlisted
               ? "bg-[#702C3B] text-white"
               : "bg-white/90 text-[#302A28] hover:bg-white hover:text-[#702C3B]"
-          }`}
+          } ${popHeart ? "animate-heart-pop" : ""}`}
         >
           <Bookmark className="h-4 w-4" fill={shortlisted ? "currentColor" : "none"} />
         </button>
 
         {profile.compatibilityScore && (
-          <div className="absolute bottom-3 left-3 rounded-full bg-[#302A28]/80 px-2.5 py-1 text-[11px] font-medium text-[#FAF6ED] backdrop-blur-xs">
+          <div className="absolute bottom-3 left-3 rounded-full border border-[#C5A15A]/45 bg-[#302A28]/80 px-2.5 py-1 text-[11px] font-medium text-[#FAF6ED] backdrop-blur-xs">
             {profile.compatibilityScore}% Match
           </div>
         )}

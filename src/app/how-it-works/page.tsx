@@ -57,7 +57,7 @@ export default function HowItWorksPage() {
             {steps.map((item) => {
               const Icon = item.icon;
               return (
-                <Card key={item.step} className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
+                <Card key={item.step} className="card-editorial-hover flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#702C3B] text-[#C5A15A]">
                     <Icon className="h-7 w-7" />
                   </div>

@@ -27,6 +27,7 @@
     background-color: #FAF6ED;
     color: #302A28;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -60,4 +61,137 @@
 
 .editorial-shadow {
   box-shadow: 0 10px 30px -10px rgba(48, 42, 40, 0.08), 0 4px 12px -4px rgba(112, 44, 59, 0.05);
+}
+
+/* Keyframes for refined editorial motion */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes mandalaSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(197, 161, 90, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(197, 161, 90, 0);
+  }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  75% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+
+.animate-float-gentle {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.animate-mandala-slow {
+  animation: mandalaSpinSlow 90s linear infinite;
+}
+
+.animate-gold-pulse {
+  animation: goldPulse 2.8s ease-in-out infinite;
+}
+
+.animate-heart-pop {
+  animation: heartPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Card & button tactile enhancements */
+.card-editorial-hover {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s ease;
+}
+
+.card-editorial-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(197, 161, 90, 0.65);
+  box-shadow: 0 20px 40px -15px rgba(112, 44, 59, 0.14), 0 8px 18px -6px rgba(197, 161, 90, 0.16);
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+/* Smooth CSS accordion */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-float-gentle,
+  .animate-mandala-slow,
+  .animate-gold-pulse,
+  .animate-heart-pop {
+    animation: none !important;
+  }
+  .card-editorial-hover,
+  .accordion-panel,
+  .btn-sheen::after {
+    transition: none !important;
+  }
 }

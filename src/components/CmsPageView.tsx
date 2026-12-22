@@ -37,7 +37,7 @@ export function CmsPageView({
             <DhakaDivider className="mx-auto mt-6 max-w-xs" />
           </div>
 
-          <Card className="mt-10 p-8 sm:p-10">
+          <Card className="relative mt-10 p-8 sm:p-10 animate-fade-up">
             <div className="space-y-5 text-base leading-relaxed text-[#302A28]/85 whitespace-pre-line">
               {content}
             </div>

@@ -75,7 +75,7 @@ export default function FaqsPage() {
               filtered.map((f) => {
                 const open = openId === f.id;
                 return (
-                  <Card key={f.id} className="overflow-hidden">
+                  <Card key={f.id} className={`overflow-hidden transition-colors ${open ? "border-[#C5A15A]/60" : ""}`}>
                     <button
                       type="button"
                       onClick={() => setOpenId(open ? null : f.id)}
@@ -85,16 +85,18 @@ export default function FaqsPage() {
                         {lang === "ne" ? f.question_ne : f.question_en}
                       </span>
                       <ChevronDown
-                        className={`h-5 w-5 shrink-0 text-[#702C3B] transition-transform ${
+                        className={`h-5 w-5 shrink-0 text-[#702C3B] transition-transform duration-300 ${
                           open ? "rotate-180" : ""
                         }`}
                       />
                     </button>
-                    {open && (
-                      <div className="border-t border-[#EDE3D3] bg-[#FAF6ED]/65 px-6 py-4 text-sm leading-relaxed text-[#302A28]/85">
-                        {lang === "ne" ? f.answer_ne : f.answer_en}
+                    <div className="accordion-panel" data-open={open}>
+                      <div className="accordion-inner">
+                        <div className="border-t border-[#EDE3D3] bg-[#FAF6ED]/65 px-6 py-4 text-sm leading-relaxed text-[#302A28]/85">
+                          {lang === "ne" ? f.answer_ne : f.answer_en}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </Card>
                 );
               })

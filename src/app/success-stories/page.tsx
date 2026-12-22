@@ -34,12 +34,14 @@ export default async function SuccessStoriesPage() {
 
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             {res.rows.map((story) => (
-              <Card key={story.id} className="overflow-hidden">
-                <img
-                  src={story.photo_url}
-                  alt={story.couple_names}
-                  className="aspect-[16/10] w-full object-cover"
-                />
+              <Card key={story.id} className="card-editorial-hover group overflow-hidden">
+                <div className="overflow-hidden">
+                  <img
+                    src={story.photo_url}
+                    alt={story.couple_names}
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
                 <div className="p-7">
                   <div className="flex items-center justify-between">
                     <Badge variant="gold">{story.marriage_date}</Badge>

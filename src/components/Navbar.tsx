@@ -21,6 +21,14 @@ export function Navbar({ initialUser }: { initialUser?: SessionUserSummary | nul
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<SessionUserSummary | null>(initialUser ?? null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -56,7 +64,13 @@ export function Navbar({ initialUser }: { initialUser?: SessionUserSummary | nul
   const isAdmin = user && user.role !== "member";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EDE3D3] bg-[#FAF6ED]/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b transition-all duration-300 backdrop-blur-md ${
+        scrolled
+          ? "border-[#C5A15A]/35 bg-[#FAF6ED]/98 shadow-md shadow-[#702C3B]/5"
+          : "border-[#EDE3D3] bg-[#FAF6ED]/90"
+      }`}
+    >
       <div className="dhaka-border-top w-full" />
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3">

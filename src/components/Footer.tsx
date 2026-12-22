@@ -79,7 +79,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#EDE3D3]/15 pt-6 text-xs text-[#EDE3D3]/65 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} Sajilo Milan Matrimony Pvt. Ltd. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Sajilo Milan Matrimony Pvt. Ltd. • शुभमङ्गलम्</p>
           <p>Payments supported in NPR via eSewa, Khalti &amp; Verified Bank Transfer</p>
         </div>
       </div>
